@@ -170,10 +170,10 @@ button {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 18px;
-    min-width: max-content;
+    gap: 14px;
+    width: max-content;
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0 12px;
 }
 
 .ribbon-flag {
@@ -204,10 +204,10 @@ button {
 
 /* Scale down 300x200 flags cleanly inside the ribbon */
 .ribbon-flag .flag {
-    transform: scale(0.76);
+    transform: scale(0.65);
     transform-origin: top left;
-    margin-right: -72px;
-    margin-bottom: -48px;
+    margin-right: -105px;
+    margin-bottom: -70px;
     opacity: 1;
     transition: opacity 0.35s ease;
 }
