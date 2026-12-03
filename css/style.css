@@ -171,9 +171,9 @@ button {
     align-items: center;
     justify-content: center;
     gap: 14px;
-    width: max-content;
+    max-width: 100%;
     margin: 0 auto;
-    padding: 0 12px;
+    padding: 0 36px;
 }
 
 .ribbon-flag {
@@ -204,10 +204,10 @@ button {
 
 /* Scale down 300x200 flags cleanly inside the ribbon */
 .ribbon-flag .flag {
-    transform: scale(0.65);
+    transform: scale(0.62);
     transform-origin: top left;
-    margin-right: -105px;
-    margin-bottom: -70px;
+    margin-right: -114px;
+    margin-bottom: -76px;
     opacity: 1;
     transition: opacity 0.35s ease;
 }
