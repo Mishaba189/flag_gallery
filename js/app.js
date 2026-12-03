@@ -25,16 +25,15 @@ flagCards.forEach((card, index) => {
     card.dataset.originalOrder = index;
 });
 /* =========================================
-3. HERO WAVING RIBBON (RESPONSIVE BATCH COUNT)
+3. HERO WAVING RIBBON (DYNAMIC WIDTH & COUNT)
 ========================================= */
 
-const ROTATE_INTERVAL_MS = 4000; // Change batch every 4 seconds
+const ROTATE_INTERVAL_MS = 4000;
 const SWAP_FADE_MS = 320;
 let ribbonTimer = null;
 let currentBatch = 0;
-let activeBatchSize = getBatchSize();
+let activeBatchSize = getDesiredBatchSize();
 
-// Extract the raw .flag HTML from every card in the gallery
 const allFlagHTML = flagCards
     .map(card => {
         const flagEl = card.querySelector(".flag") || card.querySelector(".flag-holder > div");
@@ -42,10 +41,34 @@ const allFlagHTML = flagCards
     })
     .filter(Boolean);
 
-function getBatchSize() {
-    if (window.innerWidth <= 650) return 3;
-    if (window.innerWidth <= 1000) return 4;
+function getDesiredBatchSize() {
+    const w = window.innerWidth;
+    if (w <= 640) return 3;
+    if (w <= 1150) return 4;
     return 6;
+}
+
+function fitRibbonScale() {
+    if (!ribbonTrack) return;
+
+    const stageWidth = ribbonTrack.parentElement
+        ? ribbonTrack.parentElement.clientWidth
+        : window.innerWidth;
+
+    const count = ribbonTrack.children.length || activeBatchSize;
+    const isMobile = window.innerWidth <= 640;
+    const gap = isMobile ? 8 : window.innerWidth <= 1150 ? 12 : 14;
+    const sidePadding = isMobile ? 40 : window.innerWidth <= 1150 ? 56 : 80;
+    const cardChrome = isMobile ? 10 : 14; // padding + border breathing room per flag card
+
+    // Available width per flag card
+    const usableWidth = Math.max(220, stageWidth - sidePadding - gap * Math.max(0, count - 1));
+    const maxCardWidth = usableWidth / count;
+    const rawScale = (maxCardWidth - cardChrome) / 300;
+
+    // Clamp scale cleanly between 0.22 and 0.62
+    const clampedScale = Math.max(0.22, Math.min(0.62, Number(rawScale.toFixed(3))));
+    ribbonTrack.style.setProperty("--ribbon-scale", String(clampedScale));
 }
 
 function getTotalBatches(batchSize = activeBatchSize) {
@@ -72,7 +95,7 @@ function renderDots(totalBatches) {
 function initRibbonBatch() {
     if (!ribbonTrack || allFlagHTML.length === 0) return;
 
-    activeBatchSize = getBatchSize();
+    activeBatchSize = getDesiredBatchSize();
     const totalBatches = getTotalBatches(activeBatchSize);
     currentBatch = currentBatch % totalBatches;
 
@@ -85,11 +108,12 @@ function initRibbonBatch() {
         })
         .join("");
 
+    fitRibbonScale();
     renderDots(totalBatches);
 }
 
 function swapRibbonBatch() {
-    const nextSize = getBatchSize();
+    const nextSize = getDesiredBatchSize();
     if (nextSize !== activeBatchSize) {
         initRibbonBatch();
         return;
@@ -104,13 +128,13 @@ function swapRibbonBatch() {
 
     renderDots(totalBatches);
 
-    // Fade out all flags inside their frames at once
     slots.forEach(slot => slot.classList.add("is-swapping"));
 
     setTimeout(() => {
         slots.forEach((slot, idx) => {
             if (nextFlags[idx]) slot.innerHTML = nextFlags[idx];
         });
+        fitRibbonScale();
         void ribbonTrack.offsetWidth;
         slots.forEach(slot => slot.classList.remove("is-swapping"));
     }, SWAP_FADE_MS);
@@ -129,19 +153,19 @@ function stopRibbonRotation() {
     }
 }
 
-// Pause rotation when hovering over the waving flags
 ribbonTrack?.addEventListener("mouseenter", stopRibbonRotation);
 ribbonTrack?.addEventListener("mouseleave", startRibbonRotation);
 
-// Adjust visible flag count when resizing across breakpoints
 let resizeTimer = null;
 window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
-        if (getBatchSize() !== activeBatchSize) {
+        if (getDesiredBatchSize() !== activeBatchSize) {
             initRibbonBatch();
+        } else {
+            fitRibbonScale();
         }
-    }, 150);
+    }, 100);
 });
 /* =========================================
 4. FILTER AND SEARCH FUNCTION

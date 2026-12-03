@@ -1,20 +1,36 @@
 /* =========================================
-   LARGE LAPTOP / SMALL DESKTOP — BELOW 1280px
+   LARGE DESKTOP — BELOW 1440px
 ========================================= */
 
-@media (max-width: 1280px) {
+@media (max-width: 1440px) {
     .ribbon-track {
-        --ribbon-scale: 0.54;
+        --ribbon-scale: 0.58;
+        gap: 14px;
+        padding: 0 44px;
+    }
+}
+
+/* =========================================
+   LAPTOP — BELOW 1200px (4 flags)
+========================================= */
+
+@media (max-width: 1200px) {
+    .hero {
+        padding: 64px 4% 48px;
+    }
+
+    .ribbon-track {
+        --ribbon-scale: 0.52;
         gap: 12px;
         padding: 0 40px;
     }
 }
 
 /* =========================================
-   TABLET — BELOW 1000px (4 flags)
+   SMALL TABLET / SPLIT SCREEN — BELOW 992px
 ========================================= */
 
-@media (max-width: 1000px) {
+@media (max-width: 992px) {
     .navbar {
         padding: 0 5%;
     }
@@ -24,7 +40,7 @@
     }
 
     .ribbon-track {
-        --ribbon-scale: 0.46;
+        --ribbon-scale: 0.44;
         gap: 12px;
         padding: 0 36px;
     }
@@ -40,10 +56,31 @@
 }
 
 /* =========================================
-   MOBILE — BELOW 650px (3 flags)
+   TABLET PORTRAIT — BELOW 768px
 ========================================= */
 
-@media (max-width: 650px) {
+@media (max-width: 768px) {
+    .hero {
+        padding: 48px 4% 36px;
+    }
+
+    .ribbon-stage {
+        margin-top: 36px;
+        padding: 20px 0 24px;
+    }
+
+    .ribbon-track {
+        --ribbon-scale: 0.36;
+        gap: 10px;
+        padding: 0 32px;
+    }
+}
+
+/* =========================================
+   MOBILE — BELOW 640px (3 flags)
+========================================= */
+
+@media (max-width: 640px) {
     .navbar {
         height: 60px;
         padding: 0 4%;
@@ -116,7 +153,23 @@
 }
 
 /* =========================================
-   SMALL MOBILE — BELOW 380px (3 flags)
+   COMPACT MOBILE — BELOW 480px
+========================================= */
+
+@media (max-width: 480px) {
+    .hero {
+        padding: 40px 4% 28px;
+    }
+
+    .ribbon-track {
+        --ribbon-scale: 0.25;
+        gap: 7px;
+        padding: 0 24px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE — BELOW 380px
 ========================================= */
 
 @media (max-width: 380px) {
@@ -133,9 +186,9 @@
     }
 
     .ribbon-track {
-        --ribbon-scale: 0.24;
+        --ribbon-scale: 0.22;
         gap: 6px;
-        padding: 0 24px;
+        padding: 0 22px;
     }
 
     .filter-btn {
