@@ -116,8 +116,9 @@ button {
 /* =========================================
 3. HERO & WAVING FLAG RIBBON
 ========================================= */
+
 .hero {
-    padding: 80px 0 60px;
+    padding: 72px 5% 56px;
     text-align: center;
     border-bottom: 1px solid var(--border);
     overflow: hidden;
@@ -126,7 +127,7 @@ button {
 .hero-header {
     max-width: 720px;
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0 16px;
 }
 
 .hero-kicker {
@@ -160,61 +161,29 @@ button {
 }
 
 /* RIBBON SHOWCASE */
+
 .ribbon-stage {
-    margin-top: 56px;
+    margin-top: 48px;
     padding: 28px 0 24px;
     width: 100%;
     overflow: hidden;
 }
+
 .ribbon-track {
+    --ribbon-scale: 0.62;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 14px;
-    max-width: 100%;
+    width: 100%;
+    max-width: 1440px;
     margin: 0 auto;
-    padding: 0 36px;
+    padding: 0 48px;
 }
 
 .ribbon-flag {
     position: relative;
-    padding: 6px;
-    background: var(--surface);
-    border-radius: 6px;
-    box-shadow:
-        0 18px 32px -12px rgba(24, 24, 27, 0.18),
-        0 4px 10px -2px rgba(24, 24, 27, 0.08);
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Fabric light/shade sheen overlay */
-.ribbon-flag::after {
-    content: "";
-    position: absolute;
-    inset: 6px;
-    pointer-events: none;
-    background: linear-gradient(
-        115deg,
-        rgba(255, 255, 255, 0.22) 0%,
-        rgba(255, 255, 255, 0) 35%,
-        rgba(0, 0, 0, 0.08) 65%,
-        rgba(255, 255, 255, 0.15) 100%
-    );
-}
-
-/* Scale down 300x200 flags cleanly inside the ribbon */
-.ribbon-flag .flag {
-    transform: scale(0.62);
-    transform-origin: top left;
-    margin-right: -114px;
-    margin-bottom: -76px;
-    opacity: 1;
-    transition: opacity 0.35s ease;
-}
-
-/* Only the inner flag fades out while the card/frame stays put */
-.ribbon-flag {
-    position: relative;
+    flex: 0 0 auto;
     padding: 6px;
     background: var(--surface);
     border-radius: 6px;
@@ -239,16 +208,20 @@ button {
     );
 }
 
-/* Scale down 300x200 flags cleanly inside the ribbon */
+/* Scale down 300x200 flags cleanly so layout box matches scaled dimensions */
 .ribbon-flag .flag {
-    transform: scale(0.76);
-    transform-origin: top left;
-    margin-right: -72px;
-    margin-bottom: -48px;
+    width: calc(300px * var(--ribbon-scale));
+    height: calc(200px * var(--ribbon-scale));
     opacity: 1;
     transition: opacity 0.35s ease;
 }
 
+.ribbon-flag .flag > * {
+    transform: scale(var(--ribbon-scale));
+    transform-origin: top left;
+}
+
+/* Only the inner flag fades out while the frame stays anchored */
 .ribbon-flag.is-swapping .flag {
     opacity: 0;
 }
@@ -270,6 +243,7 @@ button {
     transform: rotate(3.5deg) translateY(4px) scale(1.03);
     z-index: 5;
 }
+
 /* Batch indicator pills */
 .ribbon-dots {
     display: flex;

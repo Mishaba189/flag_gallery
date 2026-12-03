@@ -1,10 +1,32 @@
 /* =========================================
+   LARGE LAPTOP / SMALL DESKTOP — BELOW 1280px
+========================================= */
+
+@media (max-width: 1280px) {
+    .ribbon-track {
+        --ribbon-scale: 0.54;
+        gap: 12px;
+        padding: 0 40px;
+    }
+}
+
+/* =========================================
    TABLET — BELOW 1000px
 ========================================= */
 
 @media (max-width: 1000px) {
     .navbar {
         padding: 0 5%;
+    }
+
+    .hero {
+        padding: 56px 5% 44px;
+    }
+
+    .ribbon-track {
+        --ribbon-scale: 0.42;
+        gap: 10px;
+        padding: 0 36px;
     }
 
     .explore-section {
@@ -37,7 +59,7 @@
     }
 
     .hero {
-        padding: 44px 0 32px;
+        padding: 44px 4% 32px;
     }
 
     .hero-subtitle {
@@ -50,13 +72,9 @@
     }
 
     .ribbon-track {
-        gap: 12px;
-    }
-
-    .ribbon-flag .flag {
-        transform: scale(0.54);
-        margin-right: -138px;
-        margin-bottom: -92px;
+        --ribbon-scale: 0.32;
+        gap: 8px;
+        padding: 0 28px;
     }
 
     .controls-bar {
@@ -101,12 +119,18 @@
         gap: 12px;
     }
 
+    .hero {
+        padding: 36px 4% 28px;
+    }
+
+    .ribbon-track {
+        --ribbon-scale: 0.26;
+        gap: 6px;
+        padding: 0 24px;
+    }
+
     .filter-btn {
         padding: 6px 10px;
         font-size: 11px;
-    }
-
-    .flag-holder .flag {
-        transform: scale(0.82);
     }
 }
