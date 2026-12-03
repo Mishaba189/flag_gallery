@@ -1,0 +1,406 @@
+
+/* =========================================
+   FLAG 01 — PALAU
+========================================= */
+
+.flag1 {
+    width: 300px;
+    height: 200px;
+
+    background-color: #4aadd6;
+
+    position: relative;
+
+    border: 0.5px solid rgba(235, 235, 235, 0.923);
+}
+
+.flag1 > .circle {
+    width: 120px;
+    height: 120px;
+
+    background-color: #ffde00;
+    border-radius: 50%;
+
+    position: absolute;
+
+    left: 43.75%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+}
+
+
+/* =========================================
+   FLAG 02 — JAPAN
+========================================= */
+
+.flag2 {
+    width: 300px;
+    height: 200px;
+
+    background-color: #ffffff;
+
+    position: relative;
+
+    border: 0.5px solid rgba(235, 235, 235, 0.923);
+}
+
+.flag2 > .circle {
+    width: 120px;
+    height: 120px;
+
+    background-color: #bc002d;
+    border-radius: 50%;
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+}
+
+
+/* =========================================
+   FLAG 03 — BANGLADESH
+========================================= */
+
+.flag3 {
+    width: 300px;
+    height: 200px;
+
+    background-color: #006a4e;
+
+    position: relative;
+
+    border: 0.5px solid rgba(235, 235, 235, 0.923);
+}
+
+.flag3 > .circle {
+    width: 133.33px;
+    height: 133.33px;
+
+    background-color: #f42a41;
+    border-radius: 50%;
+
+    position: absolute;
+
+    left: 45%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+}
+
+
+/* =========================================
+   FLAG 04 — UKRAINE
+========================================= */
+
+.flag4 {
+    width: 300px;
+    height: 200px;
+
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+
+    border: 0.5px solid rgba(235, 235, 235, 0.923);
+}
+
+.flag4 > .top {
+    background-color: #005bbb;
+}
+
+.flag4 > .bottom {
+    background-color: #ffd500;
+}
+
+
+/* =========================================
+   FLAG 05 — LATVIA
+========================================= */
+
+.flag5 {
+    width: 300px;
+    height: 200px;
+
+    display: grid;
+    grid-template-rows: 2fr 1fr 2fr;
+
+    background-color: #9e3039;
+
+    border: 0.5px solid rgba(235, 235, 235, 0.923);
+}
+
+.flag5 > .center {
+    background-color: #ffffff;
+}
+
+
+/* =========================================
+   FLAG 06 — NIGERIA
+========================================= */
+
+.flag6 {
+    width: 300px;
+    height: 200px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+
+    background-color: #008751;
+
+    border: 0.5px solid rgba(235, 235, 235, 0.923);
+}
+
+.flag6 > .center {
+    background-color: #ffffff;
+}
+
+
+/* =========================================
+   FLAG 07 — PERU
+========================================= */
+
+.flag7 {
+    width: 300px;
+    height: 200px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+
+    background-color: #d91023;
+
+    border: 0.5px solid rgba(235, 235, 235, 0.923);
+}
+
+.flag7 > .center {
+    background-color: #ffffff;
+}
+
+
+/* =========================================
+   FLAG 08 — POLAND
+========================================= */
+
+.flag8 {
+    width: 300px;
+    height: 200px;
+
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+
+    background-color: #ffffff;
+
+    border: 0.5px solid rgba(235, 235, 235, 0.923);
+}
+
+.flag8 > .bottom {
+    background-color: #dc143c;
+}
+
+
+/* =========================================
+   FLAG 09 — MONACO
+========================================= */
+
+.flag9 {
+    width: 300px;
+    height: 200px;
+
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+
+    background-color: #ce1126;
+
+    border: 0.5px solid rgba(235, 235, 235, 0.923);
+}
+
+.flag9 > .bottom {
+    background-color: #ffffff;
+}
+
+
+/* =========================================
+   FLAG 10 — INDONESIA
+========================================= */
+
+.flag10 {
+    width: 300px;
+    height: 200px;
+
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+
+    background-color: #ce1126;
+
+    border: 0.5px solid rgba(235, 235, 235, 0.923);
+}
+
+.flag10 > .bottom {
+    background-color: #ffffff;
+}
+
+
+/* =========================================
+   FLAG 11 — AUSTRIA
+========================================= */
+
+.flag11 {
+    width: 300px;
+    height: 200px;
+
+    display: grid;
+    grid-template-rows: 1fr 1fr 1fr;
+
+    background-color: #ed2939;
+
+    border: 0.5px solid rgba(235, 235, 235, 0.923);
+}
+
+.flag11 > .center {
+    background-color: #ffffff;
+}
+
+
+/* =========================================
+   FLAG 12 — BAHAMAS
+========================================= */
+
+.flag12 {
+    width: 300px;
+    height: 200px;
+
+    background-color: #00abc9;
+
+    display: grid;
+    grid-template-rows: 1fr 1fr 1fr;
+
+    position: relative;
+
+    border: 0.5px solid rgba(235, 235, 235, 0.923);
+}
+
+.flag12 > .center {
+    background-color: #fae042;
+}
+
+.flag12 > .triangle {
+    width: 0;
+    height: 0;
+
+    border-top: 100px solid transparent;
+    border-bottom: 100px solid transparent;
+    border-left: 120px solid #000000;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+
+/* =========================================
+   FLAG 13 — BAHARAIN
+========================================= */
+
+
+.flag13{
+    width: 300px;
+    height: 180px;
+    background: #ce1126;
+    position: relative;
+    overflow: hidden;
+}
+
+.flag13::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: white;
+    clip-path: polygon(
+        0 0,
+        25% 0,
+        40% 10%,
+        25% 20%,
+        40% 30%,
+        25% 40%,
+        40% 50%,
+        25% 60%,
+        40% 70%,
+        25% 80%,
+        40% 90%,
+        25% 100%,
+        0 100%
+    );
+}
+
+
+/* =========================================
+   FLAG 14 — FINLAND
+========================================= */
+
+.flag14 {
+    width: 300px;
+    height: 200px;
+
+    background-color: #ffffff;
+    border: 0.5px solid rgba(235, 235, 235, 0.923);
+}
+
+.flag14 > .cross-vertical {
+    position: absolute;
+    left: 27.78%;
+    top: 0;
+
+    width: 16.67%;
+    height: 100%;
+
+    background-color: rgb(0, 53, 128);
+}
+
+.flag14 > .cross-horizontal {
+    position: absolute;
+    left: 0;
+    top: 36.36%;
+
+    width: 100%;
+    height: 27.27%;
+
+    background-color: rgb(0, 53, 128);
+}
+
+/* =========================================
+   FLAG 15 — SWEDEN
+========================================= */
+.flag15 {
+    width: 300px;
+    height: 200px;
+
+    background-color: #005293;
+    border: 0.5px solid rgba(235, 235, 235, 0.923);
+}
+
+.flag15 > .cross-vertical {
+    position: absolute;
+    left:31.25%;
+    top: 0;
+
+    width: 12.25%;
+    height: 100%;
+
+    background-color: #FECB00;
+}
+
+.flag15 > .cross-horizontal {
+    position: absolute;
+    left: 0;
+    top: 40%;
+
+    width: 100%;
+    height: 20%;
+
+    background-color: #FECB00;
+}
+
+
+
+

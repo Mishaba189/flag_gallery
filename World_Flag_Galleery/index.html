@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A collection of national flags recreated entirely with HTML and CSS.">
+    <meta name="theme-color" content="#f6f5f0">
+    <title>WorldFlags | CSS Flag Gallery</title>
+
+    <!-- Condensed Display + Clean UI Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/flags.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <a href="#home" class="logo">
+            <span class="logo-mark">W.</span>
+            <span>WORLDFLAGS</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#explore" class="nav-link active">GALLERY</a>
+            <a href="#about" class="nav-link">TECHNIQUE</a>
+            <a href="https://github.com/Mishaba189" target="_blank" rel="noopener noreferrer" class="nav-link">GITHUB ↗</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION (Gallery Exhibition Style) -->
+    <header class="hero" id="home">
+        <div class="hero-header">
+            <span class="hero-kicker">PURE HTML &amp; CSS EXHIBITION · <strong id="heroCountryCount">12</strong> SPECIMENS</span>
+            <h1>CSS FLAGS GALLERY</h1>
+            <p class="hero-subtitle">
+                Zero SVGs. Zero images. Every stripe, crest, and geometric ratio rendered purely with stylesheets.
+            </p>
+        </div>
+
+        <!-- WAVING FLAG RIBBON SHOWCASE (AUTO-ROTATES 6 AT A TIME) -->
+        <div class="ribbon-stage" aria-hidden="true">
+            <div class="ribbon-track" id="ribbonTrack"></div>
+            <div class="ribbon-dots" id="ribbonDots"></div>
+        </div>
+    </header>
+
+    <!-- MAIN GALLERY -->
+    <main>
+        <section class="explore-section" id="explore">
+
+            <!-- CONTROLS BAR -->
+            <div class="controls-bar">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-continent="all" type="button">
+                        All (<span id="resultCount">12</span> <span id="resultLabel">countries</span>)
+                    </button>
+                    <button class="filter-btn" data-continent="Asia" type="button">Asia</button>
+                    <button class="filter-btn" data-continent="Europe" type="button">Europe</button>
+                    <button class="filter-btn" data-continent="Africa" type="button">Africa</button>
+                    <button class="filter-btn" data-continent="North America" type="button">North America</button>
+                    <button class="filter-btn" data-continent="South America" type="button">South America</button>
+                    <button class="filter-btn" data-continent="Oceania" type="button">Oceania</button>
+                </div>
+
+                <div class="controls-right">
+                    <!-- X-Ray CSS Box Toggle -->
+                    <button id="xrayToggle" class="xray-btn" type="button" title="Inspect CSS DOM structure">
+                        <span>⊞</span> X-Ray CSS
+                    </button>
+
+                    <div class="search-container">
+                        <span class="search-icon">⌕</span>
+                        <input type="text" id="searchInput" placeholder="Filter by country or code..." autocomplete="off" aria-label="Search countries">
+                        <button id="clearSearch" class="clear-search" type="button" aria-label="Clear search">✕</button>
+                    </div>
+
+                    <select id="sortSelect" class="sort-select" aria-label="Sort countries">
+                        <option value="default">Order: Curated</option>
+                        <option value="az">Name: A – Z</option>
+                        <option value="za">Name: Z – A</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- SPECIMEN FLAG GRID -->
+            <div class="flag-grid" id="flagGrid">
+
+                <!-- PALAU -->
+                <article class="flag-card" data-name="Palau" data-continent="Oceania" data-code="PW">
+                    <div class="card-header">
+                        <div>
+                            <h3>PALAU</h3>
+                            <p>Oceania · Code PW</p>
+                        </div>
+                        <span class="specimen-tag">01</span>
+                    </div>
+                    <div class="flag-holder">
+                        <div class="flag">
+                            <div class="flag1"><div class="circle"></div></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- JAPAN -->
+                <article class="flag-card" data-name="Japan" data-continent="Asia" data-code="JP">
+                    <div class="card-header">
+                        <div>
+                            <h3>JAPAN</h3>
+                            <p>Asia · Code JP</p>
+                        </div>
+                        <span class="specimen-tag">02</span>
+                    </div>
+                    <div class="flag-holder">
+                        <div class="flag">
+                            <div class="flag2"><div class="circle"></div></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- BANGLADESH -->
+                <article class="flag-card" data-name="Bangladesh" data-continent="Asia" data-code="BD">
+                    <div class="card-header">
+                        <div>
+                            <h3>BANGLADESH</h3>
+                            <p>Asia · Code BD</p>
+                        </div>
+                        <span class="specimen-tag">03</span>
+                    </div>
+                    <div class="flag-holder">
+                        <div class="flag">
+                            <div class="flag3"><div class="circle"></div></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- UKRAINE -->
+                <article class="flag-card" data-name="Ukraine" data-continent="Europe" data-code="UA">
+                    <div class="card-header">
+                        <div>
+                            <h3>UKRAINE</h3>
+                            <p>Europe · Code UA</p>
+                        </div>
+                        <span class="specimen-tag">04</span>
+                    </div>
+                    <div class="flag-holder">
+                        <div class="flag">
+                            <div class="flag4"><div class="top"></div><div class="bottom"></div></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- LATVIA -->
+                <article class="flag-card" data-name="Latvia" data-continent="Europe" data-code="LV">
+                    <div class="card-header">
+                        <div>
+                            <h3>LATVIA</h3>
+                            <p>Europe · Code LV</p>
+                        </div>
+                        <span class="specimen-tag">05</span>
+                    </div>
+                    <div class="flag-holder">
+                        <div class="flag">
+                            <div class="flag5"><div class="top"></div><div class="center"></div><div class="bottom"></div></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- NIGERIA -->
+                <article class="flag-card" data-name="Nigeria" data-continent="Africa" data-code="NG">
+                    <div class="card-header">
+                        <div>
+                            <h3>NIGERIA</h3>
+                            <p>Africa · Code NG</p>
+                        </div>
+                        <span class="specimen-tag">06</span>
+                    </div>
+                    <div class="flag-holder">
+                        <div class="flag">
+                            <div class="flag6"><div class="left"></div><div class="center"></div><div class="right"></div></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PERU -->
+                <article class="flag-card" data-name="Peru" data-continent="South America" data-code="PE">
+                    <div class="card-header">
+                        <div>
+                            <h3>PERU</h3>
+                            <p>South America · Code PE</p>
+                        </div>
+                        <span class="specimen-tag">07</span>
+                    </div>
+                    <div class="flag-holder">
+                        <div class="flag">
+                            <div class="flag7"><div class="left"></div><div class="center"></div><div class="right"></div></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- POLAND -->
+                <article class="flag-card" data-name="Poland" data-continent="Europe" data-code="PL">
+                    <div class="card-header">
+                        <div>
+                            <h3>POLAND</h3>
+                            <p>Europe · Code PL</p>
+                        </div>
+                        <span class="specimen-tag">08</span>
+                    </div>
+                    <div class="flag-holder">
+                        <div class="flag">
+                            <div class="flag8"><div class="top"></div><div class="bottom"></div></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- MONACO -->
+                <article class="flag-card" data-name="Monaco" data-continent="Europe" data-code="MC">
+                    <div class="card-header">
+                        <div>
+                            <h3>MONACO</h3>
+                            <p>Europe · Code MC</p>
+                        </div>
+                        <span class="specimen-tag">09</span>
+                    </div>
+                    <div class="flag-holder">
+                        <div class="flag">
+                            <div class="flag9"><div class="top"></div><div class="bottom"></div></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- INDONESIA -->
+                <article class="flag-card" data-name="Indonesia" data-continent="Asia" data-code="ID">
+                    <div class="card-header">
+                        <div>
+                            <h3>INDONESIA</h3>
+                            <p>Asia · Code ID</p>
+                        </div>
+                        <span class="specimen-tag">10</span>
+                    </div>
+                    <div class="flag-holder">
+                        <div class="flag">
+                            <div class="flag10"><div class="top"></div><div class="bottom"></div></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- AUSTRIA -->
+                <article class="flag-card" data-name="Austria" data-continent="Europe" data-code="AT">
+                    <div class="card-header">
+                        <div>
+                            <h3>AUSTRIA</h3>
+                            <p>Europe · Code AT</p>
+                        </div>
+                        <span class="specimen-tag">11</span>
+                    </div>
+                    <div class="flag-holder">
+                        <div class="flag">
+                            <div class="flag11"><div class="top"></div><div class="center"></div><div class="bottom"></div></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- BAHAMAS -->
+                <article class="flag-card" data-name="Bahamas" data-continent="North America" data-code="BS">
+                    <div class="card-header">
+                        <div>
+                            <h3>BAHAMAS</h3>
+                            <p>North America · Code BS</p>
+                        </div>
+                        <span class="specimen-tag">12</span>
+                    </div>
+                    <div class="flag-holder">
+                        <div class="flag">
+                            <div class="flag12"><div class="top"></div><div class="center"></div><div class="bottom"></div><div class="triangle"></div></div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="flag-card" data-name="Bahrain" data-continent="Asia" data-code="BH">
+                    <div class="card-header">
+                        <div>
+                            <h3>BAHARAIN</h3>
+                            <p>Asia · Code BH</p>
+                        </div>
+                        <span class="specimen-tag">13</span>
+                    </div>
+                    <div class="flag-holder">
+                        <div class="flag">
+                            <div class="flag13"></div>
+                        </div>
+                    </div>
+
+                </article>
+
+                <article class="flag-card" data-name="Finland" data-continent="Europe" data-code="FI">
+                    <div class="card-header">
+                        <div>
+                            <h3>FINLAND</h3>
+                            <p>Europe · Code FI</p>
+                        </div>
+                        <span class="specimen-tag">14</span>
+                    </div>
+                    <div class="flag-holder">
+                        <div class="flag">
+                            <div class="flag14">
+                                <div class="cross-vertical"></div>
+                                <div class="cross-horizontal"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </article>
+
+            </div>
+
+            <!-- NO RESULTS -->
+            <div class="no-results" id="noResults" hidden>
+                <span>⌕</span>
+                <h3>No matching specimens</h3>
+                <p>Try clearing your search or switching regions.</p>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="about">
+        <div class="footer-inner">
+            <div>
+                <strong>WORLDFLAGS GALLERY</strong> — Pure CSS Flag Architecture.
+            </div>
+            <div>
+                © 2026 · Built with HTML5 &amp; CSS3 · <a href="https://github.com/Mishaba189" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
+
