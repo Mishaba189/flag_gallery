@@ -25,14 +25,14 @@ flagCards.forEach((card, index) => {
     card.dataset.originalOrder = index;
 });
 /* =========================================
-3. HERO WAVING RIBBON (6 FLAGS TOGETHER PER BATCH)
+3. HERO WAVING RIBBON (RESPONSIVE BATCH COUNT)
 ========================================= */
 
-const BATCH_SIZE = 6;
 const ROTATE_INTERVAL_MS = 4000; // Change batch every 4 seconds
 const SWAP_FADE_MS = 320;
 let ribbonTimer = null;
 let currentBatch = 0;
+let activeBatchSize = getBatchSize();
 
 // Extract the raw .flag HTML from every card in the gallery
 const allFlagHTML = flagCards
@@ -42,21 +42,41 @@ const allFlagHTML = flagCards
     })
     .filter(Boolean);
 
-const totalBatches = Math.ceil(allFlagHTML.length / BATCH_SIZE);
+function getBatchSize() {
+    if (window.innerWidth <= 650) return 3;
+    if (window.innerWidth <= 1000) return 4;
+    return 6;
+}
 
-function getBatchFlags(batchIndex) {
-    const start = batchIndex * BATCH_SIZE;
-    const slotsToShow = Math.min(BATCH_SIZE, allFlagHTML.length);
+function getTotalBatches(batchSize = activeBatchSize) {
+    return Math.max(1, Math.ceil(allFlagHTML.length / batchSize));
+}
+
+function getBatchFlags(batchIndex, batchSize = activeBatchSize) {
+    const start = batchIndex * batchSize;
+    const slotsToShow = Math.min(batchSize, allFlagHTML.length);
 
     return Array.from({ length: slotsToShow }, (_, i) => {
         return allFlagHTML[(start + i) % allFlagHTML.length];
     });
 }
 
+function renderDots(totalBatches) {
+    if (!ribbonDots) return;
+    const safeBatch = currentBatch % totalBatches;
+    ribbonDots.innerHTML = Array.from({ length: totalBatches })
+        .map((_, i) => `<span class="ribbon-dot ${i === safeBatch ? "active" : ""}"></span>`)
+        .join("");
+}
+
 function initRibbonBatch() {
     if (!ribbonTrack || allFlagHTML.length === 0) return;
 
-    const flags = getBatchFlags(currentBatch);
+    activeBatchSize = getBatchSize();
+    const totalBatches = getTotalBatches(activeBatchSize);
+    currentBatch = currentBatch % totalBatches;
+
+    const flags = getBatchFlags(currentBatch, activeBatchSize);
 
     ribbonTrack.innerHTML = flags
         .map((flagHTML, idx) => {
@@ -65,32 +85,31 @@ function initRibbonBatch() {
         })
         .join("");
 
-    if (ribbonDots) {
-        ribbonDots.innerHTML = Array.from({ length: totalBatches })
-            .map((_, i) => `<span class="ribbon-dot ${i === currentBatch ? "active" : ""}"></span>`)
-            .join("");
-    }
+    renderDots(totalBatches);
 }
 
-function swapAllSixTogether() {
+function swapRibbonBatch() {
+    const nextSize = getBatchSize();
+    if (nextSize !== activeBatchSize) {
+        initRibbonBatch();
+        return;
+    }
+
+    const totalBatches = getTotalBatches(activeBatchSize);
     if (!ribbonTrack || totalBatches <= 1) return;
 
     currentBatch = (currentBatch + 1) % totalBatches;
-    const nextFlags = getBatchFlags(currentBatch);
+    const nextFlags = getBatchFlags(currentBatch, activeBatchSize);
     const slots = Array.from(ribbonTrack.children);
 
-    if (ribbonDots) {
-        Array.from(ribbonDots.children).forEach((dot, i) => {
-            dot.classList.toggle("active", i === currentBatch);
-        });
-    }
+    renderDots(totalBatches);
 
-    // Fade out all 6 flags inside their frames at once
+    // Fade out all flags inside their frames at once
     slots.forEach(slot => slot.classList.add("is-swapping"));
 
     setTimeout(() => {
         slots.forEach((slot, idx) => {
-            slot.innerHTML = nextFlags[idx];
+            if (nextFlags[idx]) slot.innerHTML = nextFlags[idx];
         });
         void ribbonTrack.offsetWidth;
         slots.forEach(slot => slot.classList.remove("is-swapping"));
@@ -98,9 +117,9 @@ function swapAllSixTogether() {
 }
 
 function startRibbonRotation() {
-    if (!ribbonTrack || totalBatches <= 1) return;
+    if (!ribbonTrack || allFlagHTML.length <= 1) return;
     stopRibbonRotation();
-    ribbonTimer = setInterval(swapAllSixTogether, ROTATE_INTERVAL_MS);
+    ribbonTimer = setInterval(swapRibbonBatch, ROTATE_INTERVAL_MS);
 }
 
 function stopRibbonRotation() {
@@ -113,6 +132,17 @@ function stopRibbonRotation() {
 // Pause rotation when hovering over the waving flags
 ribbonTrack?.addEventListener("mouseenter", stopRibbonRotation);
 ribbonTrack?.addEventListener("mouseleave", startRibbonRotation);
+
+// Adjust visible flag count when resizing across breakpoints
+let resizeTimer = null;
+window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+        if (getBatchSize() !== activeBatchSize) {
+            initRibbonBatch();
+        }
+    }, 150);
+});
 /* =========================================
 4. FILTER AND SEARCH FUNCTION
 ========================================= */

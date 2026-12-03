@@ -11,7 +11,7 @@
 }
 
 /* =========================================
-   TABLET — BELOW 1000px
+   TABLET — BELOW 1000px (4 flags)
 ========================================= */
 
 @media (max-width: 1000px) {
@@ -24,9 +24,9 @@
     }
 
     .ribbon-track {
-        --ribbon-scale: 0.36;
-        gap: 8px;
-        padding: 0 28px;
+        --ribbon-scale: 0.46;
+        gap: 12px;
+        padding: 0 36px;
     }
 
     .explore-section {
@@ -40,7 +40,7 @@
 }
 
 /* =========================================
-   MOBILE — BELOW 650px
+   MOBILE — BELOW 650px (3 flags)
 ========================================= */
 
 @media (max-width: 650px) {
@@ -72,19 +72,18 @@
     }
 
     .ribbon-flag {
-        padding: 3px;
-        border-radius: 4px;
+        padding: 4px;
+        border-radius: 5px;
     }
 
     .ribbon-flag::after {
-        inset: 3px;
+        inset: 4px;
     }
 
-    /* 6 flags @ 0.15 scale (~45px each + padding + gaps + 24px side padding) fits ~360px+ cleanly */
     .ribbon-track {
-        --ribbon-scale: 0.15;
-        gap: 5px;
-        padding: 0 24px;
+        --ribbon-scale: 0.28;
+        gap: 8px;
+        padding: 0 28px;
     }
 
     .controls-bar {
@@ -117,7 +116,7 @@
 }
 
 /* =========================================
-   SMALL MOBILE — BELOW 380px
+   SMALL MOBILE — BELOW 380px (3 flags)
 ========================================= */
 
 @media (max-width: 380px) {
@@ -133,11 +132,10 @@
         padding: 36px 4% 28px;
     }
 
-    /* 6 flags @ 0.125 scale fits 320px screens with left/right breathing room */
     .ribbon-track {
-        --ribbon-scale: 0.125;
-        gap: 4px;
-        padding: 0 20px;
+        --ribbon-scale: 0.24;
+        gap: 6px;
+        padding: 0 24px;
     }
 
     .filter-btn {
