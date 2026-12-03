@@ -402,5 +402,30 @@
 }
 
 
+/* =========================================
+   FLAG 16— BELGIUM
+========================================= */
+.flag16 {
+    width: 300px;
+    height: 200px;
+    background-color: #000000;
+    border: 0.5px solid rgba(235, 235, 235, 0.923);
+}
 
+.flag16 > .right{
+    position: absolute;
+    left:100px;
+    width: 100px;
+    height: 100%;
+    background-color: #FAE042;
 
+}
+
+.flag16 > .left{
+    position: absolute;
+    left: 200px;
+    width: 100px;
+    height: 100%;
+    background-color: #ED2939;
+
+}
