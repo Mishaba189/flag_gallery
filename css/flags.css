@@ -401,10 +401,6 @@
     background-color: #FECB00;
 }
 
-
-/* =========================================
-   FLAG 16— BELGIUM
-========================================= */
 /* =========================================
    FLAG 16 — BELGIUM
 ========================================= */
@@ -440,4 +436,104 @@
     height: 100%;
 
     background-color: #ED2939;
+}
+
+
+
+/* =========================================
+   FLAG 17 — SWITZERLAND
+========================================= */
+
+    
+.flag17 {
+    width: 300px;
+    height: 200px;
+
+    background-color: #FFFFFF;
+
+    position: relative;
+
+    border: 0.5px solid rgba(235, 235, 235, 0.923);
+}
+
+.flag17 > .vertical {
+    position: absolute;
+    left: 40%;
+    top: 20%;
+    width: 20%;
+    height:60%;
+    background-color: #FF0000;
+}
+
+.flag17 > .horizontal {
+    position: absolute;
+    left: 20%;
+    top: 40%;
+    width: 60%;
+    height:20%;
+    background-color: #FF0000;
+}
+
+/* =========================================
+   FLAG 18 — GREECE
+========================================= */
+
+.flag18 {
+    width: 300px;
+    height: 200px;
+
+    position: relative;
+
+    border: 0.5px solid rgba(235, 235, 235, 0.923);
+
+    /* 9 alternating blue and white stripes */
+    background: repeating-linear-gradient(
+        to bottom,
+        #0D5EAF 0%,
+        #0D5EAF 11.111%,
+        #FFFFFF 11.111%,
+        #FFFFFF 22.222%
+    );
+}
+
+/* BLUE CANTON */
+
+.flag18 > .left {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 37.04%;
+    height: 55.56%;
+
+    background-color: #0D5EAF;
+}
+
+/* VERTICAL WHITE CROSS */
+
+.flag18 > .left > .cross-vertical {
+    position: absolute;
+
+    left: 40%;
+    top: 0;
+
+    width: 20%;
+    height: 100%;
+
+    background-color: #FFFFFF;
+}
+
+/* HORIZONTAL WHITE CROSS */
+
+.flag18 > .left > .cross-horizontal {
+    position: absolute;
+
+    left: 0;
+    top: 40%;
+
+    width: 100%;
+    height: 20%;
+
+    background-color: #FFFFFF;
 }
