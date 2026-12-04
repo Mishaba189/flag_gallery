@@ -11,7 +11,7 @@
 
     position: relative;
 
-    border: 0.5px solid rgba(235, 235, 235, 0.923);
+
 }
 
 .flag1 > .circle {
@@ -42,7 +42,7 @@
 
     position: relative;
 
-    border: 0.5px solid rgba(235, 235, 235, 0.923);
+
 }
 
 .flag2 > .circle {
@@ -72,8 +72,6 @@
     background-color: #006a4e;
 
     position: relative;
-
-    border: 0.5px solid rgba(235, 235, 235, 0.923);
 }
 
 .flag3 > .circle {
@@ -103,7 +101,7 @@
     display: grid;
     grid-template-rows: 1fr 1fr;
 
-    border: 0.5px solid rgba(235, 235, 235, 0.923);
+
 }
 
 .flag4 > .top {
@@ -128,7 +126,7 @@
 
     background-color: #9e3039;
 
-    border: 0.5px solid rgba(235, 235, 235, 0.923);
+
 }
 
 .flag5 > .center {
@@ -149,7 +147,7 @@
 
     background-color: #008751;
 
-    border: 0.5px solid rgba(235, 235, 235, 0.923);
+
 }
 
 .flag6 > .center {
@@ -170,7 +168,7 @@
 
     background-color: #d91023;
 
-    border: 0.5px solid rgba(235, 235, 235, 0.923);
+
 }
 
 .flag7 > .center {
@@ -191,7 +189,7 @@
 
     background-color: #ffffff;
 
-    border: 0.5px solid rgba(235, 235, 235, 0.923);
+
 }
 
 .flag8 > .bottom {
@@ -212,7 +210,7 @@
 
     background-color: #ce1126;
 
-    border: 0.5px solid rgba(235, 235, 235, 0.923);
+
 }
 
 .flag9 > .bottom {
@@ -233,7 +231,6 @@
 
     background-color: #ce1126;
 
-    border: 0.5px solid rgba(235, 235, 235, 0.923);
 }
 
 .flag10 > .bottom {
@@ -254,7 +251,7 @@
 
     background-color: #ed2939;
 
-    border: 0.5px solid rgba(235, 235, 235, 0.923);
+
 }
 
 .flag11 > .center {
@@ -277,7 +274,6 @@
 
     position: relative;
 
-    border: 0.5px solid rgba(235, 235, 235, 0.923);
 }
 
 .flag12 > .center {
@@ -343,7 +339,7 @@
     height: 200px;
 
     background-color: #ffffff;
-    border: 0.5px solid rgba(235, 235, 235, 0.923);
+    
 }
 
 .flag14 > .cross-vertical {
@@ -376,7 +372,7 @@
     height: 200px;
 
     background-color: #005293;
-    border: 0.5px solid rgba(235, 235, 235, 0.923);
+    
 }
 
 .flag15 > .cross-vertical {
@@ -413,7 +409,7 @@
 
     position: relative;
 
-    border: 0.5px solid rgba(235, 235, 235, 0.923);
+
 }
 
 .flag16 > .left {
@@ -453,7 +449,7 @@
 
     position: relative;
 
-    border: 0.5px solid rgba(235, 235, 235, 0.923);
+
 }
 
 .flag17 > .vertical {
@@ -486,7 +482,6 @@
 
     border: 0.5px solid rgba(235, 235, 235, 0.923);
 
-    /* 9 alternating blue and white stripes */
     background: repeating-linear-gradient(
         to bottom,
         #0D5EAF 0%,
@@ -496,7 +491,6 @@
     );
 }
 
-/* BLUE CANTON */
 
 .flag18 > .left {
     position: absolute;
@@ -510,7 +504,6 @@
     background-color: #0D5EAF;
 }
 
-/* VERTICAL WHITE CROSS */
 
 .flag18 > .left > .cross-vertical {
     position: absolute;
@@ -524,7 +517,6 @@
     background-color: #FFFFFF;
 }
 
-/* HORIZONTAL WHITE CROSS */
 
 .flag18 > .left > .cross-horizontal {
     position: absolute;
